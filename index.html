@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Еда на неделю</title>
+<meta name="description" content="Борщ, гарниры, рыба и завтраки: всё готовится в пятницу за 6 часов">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+<style>
+:root{
+  --bg:#faf6f1; --surface:#ffffff; --surface-2:#f3ece4; --text:#2a211c; --muted:#76665b;
+  --line:#e6dbd0; --accent:#a8323e; --accent-soft:#f6e3e3; --green:#3f7a4a; --green-soft:#e4f0e3;
+  --amber:#a86a12; --amber-soft:#fbefd9; --shadow:0 1px 2px rgba(60,30,20,.06),0 4px 16px rgba(60,30,20,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1715; --surface:#25201d; --surface-2:#2e2824; --text:#f1e9e2; --muted:#b0a297;
+    --line:#3b332e; --accent:#e36b74; --accent-soft:#3a2326; --green:#82c08c; --green-soft:#22301f;
+    --amber:#e2a54b; --amber-soft:#3a2d17; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1715; --surface:#25201d; --surface-2:#2e2824; --text:#f1e9e2; --muted:#b0a297;
+  --line:#3b332e; --accent:#e36b74; --accent-soft:#3a2326; --green:#82c08c; --green-soft:#22301f;
+  --amber:#e2a54b; --amber-soft:#3a2d17; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+header.hero{padding:40px 0 20px}
+.hero h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+nav.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;font-size:14px;color:var(--text);text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin-top:36px}
+h2{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+h2 + .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+h3{font-size:18px;margin:22px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.card > :first-child{margin-top:0}.card > :last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:none}
+.tbl{overflow-x:auto;margin:0 -4px}
+td.time{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);width:1%}
+ol,ul{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+.note{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.note.tip{background:var(--green-soft)}
+.note.warn{background:var(--amber-soft)}
+.note.key{background:var(--accent-soft)}
+.note b{display:inline}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.check{list-style:none;padding:0;margin:0}
+.check li{margin:0;border-bottom:1px solid var(--line)}
+.check li:last-child{border-bottom:none}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;cursor:pointer}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--green);flex:none}
+.check input:checked + span{text-decoration:line-through;color:var(--muted)}
+.check small{color:var(--muted)}
+.group-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:18px 0 4px}
+.group-title:first-child{margin-top:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+button{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.progress{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);margin-left:4px;vertical-align:1px}
+.day{font-weight:700;white-space:nowrap}
+footer{margin-top:48px;color:var(--muted);font-size:14px;text-align:center}
+.theme-btn{position:fixed;right:16px;bottom:16px;z-index:20;width:44px;height:44px;border-radius:50%;padding:0;font-size:18px;box-shadow:var(--shadow)}
+@media print{nav.toc,.theme-btn,button{display:none}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Еда на неделю за одну пятницу</h1>
+  <p>Борщ на 7–8 порций, гречка и рис с мексиканской смесью, рыбные консервы на ужин и завтраки в банках. Всё готовится с 14:00 до 20:00, дальше только разогревать.</p>
+  <div class="chips">
+    <span class="chip">⏱ ~2,5 часа активной готовки</span>
+    <span class="chip">🧊 часть в морозилку</span>
+    <span class="chip">🧠 под марафон без сна</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Разделы">
+  <a href="#shop">Покупки</a>
+  <a href="#friday">Пятница</a>
+  <a href="#borsch">Борщ</a>
+  <a href="#rice">Рис</a>
+  <a href="#buckwheat">Гречка и заготовки</a>
+  <a href="#breakfast">Завтраки</a>
+  <a href="#dinner">Ужины</a>
+  <a href="#marathon">Марафон</a>
+  <a href="#week">Неделя</a>
+</nav>
+
+<!-- ПОКУПКИ -->
+<section id="shop">
+  <h2>Список покупок</h2>
+  <p class="sub">Галочки сохраняются в этом браузере.</p>
+  <div class="card">
+    <div class="row">
+      <span class="progress" id="shopProgress"></span>
+      <button type="button" id="shopReset">Сбросить</button>
+    </div>
+    <div id="shopList">
+      <div class="group-title">Мясо и рыба</div>
+      <ul class="check">
+        <li><label><input type="checkbox" data-k="beef"><span>Говядина на кости (грудинка или лопатка), 700–800 г</span></label></li>
+        <li><label><input type="checkbox" data-k="ribs"><span>Копчёные свиные рёбрышки, 300 г</span></label></li>
+        <li><label><input type="checkbox" data-k="mackerel"><span>Скумбрия (в масле или собственном соку), 2 банки</span></label></li>
+        <li><label><input type="checkbox" data-k="sardines"><span>Сардины в масле, 2 банки</span></label></li>
+        <li><label><input type="checkbox" data-k="salmon"><span>Горбуша или лосось натуральный, 2 банки</span></label></li>
+        <li><label><input type="checkbox" data-k="tuna"><span>Тунец в собственном соку, 2 банки</span></label></li>
+        <li><label><input type="checkbox" data-k="saury"><span>Сайра, 1 банка</span></label></li>
+      </ul>
+      <div class="group-title">Молочное</div>
+      <ul class="check">
+        <li><label><input type="checkbox" data-k="smetana"><span>Сметана 15–20%, 2 банки по 300–400 г <small>(в борщ и в соус)</small></span></label></li>
+        <li><label><input type="checkbox" data-k="tvorog"><span>Творог 5–9%, 2 пачки</span></label></li>
+        <li><label><input type="checkbox" data-k="kefir"><span>Кефир или натуральный йогурт, 2 шт.</span></label></li>
+      </ul>
+      <div class="group-title">Овощи, бакалея, остальное</div>
+      <ul class="check">
+        <li><label><input type="checkbox" data-k="lemon"><span>Лимон, 1–2 шт.</span></label></li>
+        <li><label><input type="checkbox" data-k="dill"><span>Свежий укроп, если дома мало</span></label></li>
+        <li><label><input type="checkbox" data-k="paste"><span>Томатная паста, 1 маленькая банка</span></label></li>
+        <li><label><input type="checkbox" data-k="beans"><span>Красная фасоль в собственном соку, 1 банка</span></label></li>
+        <li><label><input type="checkbox" data-k="rice"><span>Длиннозёрный рис <small>(если дома только круглый)</small></span></label></li>
+        <li><label><input type="checkbox" data-k="nuts"><span>Грецкие орехи, 200–300 г</span></label></li>
+        <li><label><input type="checkbox" data-k="choc"><span>Тёмный шоколад 70%+, 1–2 плитки</span></label></li>
+        <li><label><input type="checkbox" data-k="boxes"><span>Контейнеры для заморозки на 8–10 порций</span></label></li>
+      </ul>
+      <div class="group-title">Специи и соусы <span class="tag">проверить дома</span></div>
+      <ul class="check">
+        <li><label><input type="checkbox" data-k="paprika"><span>Копчёная паприка <small>— главная специя для борща и риса</small></span></label></li>
+        <li><label><input type="checkbox" data-k="cumin"><span>Зира (кумин) <small>— для риса</small></span></label></li>
+        <li><label><input type="checkbox" data-k="allspice"><span>Душистый перец горошком <small>— для борща</small></span></label></li>
+        <li><label><input type="checkbox" data-k="coriander"><span>Кориандр молотый <small>— для борща</small></span></label></li>
+        <li><label><input type="checkbox" data-k="turmeric"><span>Куркума <small>— цвет и аромат риса</small></span></label></li>
+        <li><label><input type="checkbox" data-k="cinnamon"><span>Корица <small>— для овсянки</small></span></label></li>
+        <li><label><input type="checkbox" data-k="pepper"><span>Чёрный перец в мельнице</span></label></li>
+        <li><label><input type="checkbox" data-k="soy"><span>Соевый соус</span></label></li>
+        <li><label><input type="checkbox" data-k="sesame"><span>Кунжут</span></label></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note tip"><b>Уже есть дома:</b> картофель, морковь, свёкла, лук, чеснок, капуста, гречка, рис, овёс, мексиканская смесь, молоко, яйца, сыр, огурцы, помидоры, зелень, мёд, курага, финики, бананы, яблоки, масло, хлеб.</div>
+</section>
+
+<!-- ПЯТНИЦА -->
+<section id="friday">
+  <h2>План на пятницу</h2>
+  <p class="sub">14:00–20:00. Борщ варится фоном, пока делается всё остальное.</p>
+  <div class="card tbl">
+    <table>
+      <tbody>
+        <tr><td class="time">14:00</td><td>Встать, умыться, достать продукты</td></tr>
+        <tr><td class="time">14:30</td><td>Говядину и копчёные рёбрышки залить 3,5 л холодной воды, довести до кипения. Снять пену, добавить лавровый лист, душистый перец, перец горошком и целую луковицу. Огонь на минимум</td></tr>
+        <tr><td class="time">14:40</td><td>Поставить вариться яйца, 10–12 штук (9 минут, потом в холодную воду)</td></tr>
+        <tr><td class="time">14:45</td><td>Почистить и нарезать <b>4 луковицы</b>, морковь, свёклу соломкой, картофель кубиками, капусту</td></tr>
+        <tr><td class="time">15:15</td><td>Обжарить гречку на сухой сковороде 2–3 минуты и поставить вариться. На той же сковороде обжарить орехи 3 минуты</td></tr>
+        <tr><td class="time">15:30</td><td>Зажарка: обжарить 4 луковицы и морковь, <b>половину лука отложить в банку</b>. Параллельно тушить свёклу с обжаренной томатной пастой</td></tr>
+        <tr><td class="time">15:50</td><td>Во второй кастрюле поставить рис с мексиканской смесью</td></tr>
+        <tr><td class="time">16:10</td><td>Достать мясо из бульона. Картофель → через 10 минут капуста → свёкла, зажарка, фасоль, мясо</td></tr>
+        <tr><td class="time">16:30</td><td>Собрать банки с овсянкой. Сделать чесночный соус</td></tr>
+        <tr><td class="time">16:45</td><td>Борщ готов: чеснок, паприка, кориандр, зелень. Под крышку на 20–30 минут</td></tr>
+        <tr><td class="time">17:00</td><td>Вымыть посуду</td></tr>
+        <tr><td class="time">17:15</td><td><b>Обед:</b> борщ со сметаной</td></tr>
+        <tr><td class="time">17:45</td><td>Разложить по контейнерам: <b>борщ</b> 4 порции в холодильник и 4 в морозилку, <b>рис</b> половину в морозилку, <b>гречку</b> всю в холодильник</td></tr>
+        <tr><td class="time">19:00</td><td>Лёгкий перекус: творог или йогурт</td></tr>
+        <tr><td class="time">20:00</td><td>Сон</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note warn">Чтобы еда быстрее остыла перед холодильником, поставьте кастрюлю в раковину с холодной водой. Рис раскладывайте тонким слоем.</div>
+</section>
+
+<!-- БОРЩ -->
+<section id="borsch">
+  <h2>Борщ</h2>
+  <p class="sub">8 порций, кастрюля 5 л. На второй день вкуснее.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Ингредиенты</h3>
+      <ul>
+        <li>Говядина на кости 700–800 г</li>
+        <li>Копчёные рёбрышки 300 г</li>
+        <li>Вода 3,5 л</li>
+        <li>Свёкла 2 средние (~400 г)</li>
+        <li>Картофель 4–5 шт.</li>
+        <li>Капуста 400–500 г (~¼ кочана)</li>
+        <li>Морковь 2, лук 2 <small>(+2 на банку жареного лука)</small></li>
+        <li>Томатная паста 2 ст. л.</li>
+        <li>Красная фасоль 1 банка</li>
+        <li>Чеснок 4–5 зубчиков</li>
+        <li>Уксус 9% 1 ст. л. или сок ½ лимона</li>
+        <li>Сахар 1 ч. л.</li>
+        <li>Лавровый лист 2, душистый перец 3–4 горошины, чёрный перец горошком</li>
+        <li>Копчёная паприка ½ ч. л., щепотка кориандра</li>
+        <li>Соль, укроп, петрушка</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Как готовить</h3>
+      <ol>
+        <li>Мясо и рёбрышки залить холодной водой, довести до кипения, снять пену. Добавить лавровый лист, оба перца и целую луковицу. Варить 1,5 часа на слабом огне под крышкой.</li>
+        <li>На сковороде <b>обжарить томатную пасту 1 минуту</b>, затем добавить свёклу, уксус, сахар и половник бульона. Тушить 15–20 минут.</li>
+        <li>Лук и морковь обжарить отдельно 7–8 минут.</li>
+        <li>Мясо достать, луковицу выбросить. Мясо разобрать на кусочки, косточки убрать.</li>
+        <li>В бульон — картофель, 10 минут. Затем капуста, <b>ровно 5 минут</b>.</li>
+        <li>Добавить свёклу, зажарку, фасоль и мясо, варить 5–7 минут. Посолить.</li>
+        <li>Выключить огонь. Выдавить чеснок, добавить паприку, кориандр и часть зелени. Оставить под крышкой на 20–30 минут.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Почему так вкуснее</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Приём</th><th>Время</th><th>Что даёт</th></tr></thead>
+      <tbody>
+        <tr><td>Копчёные рёбрышки в бульон</td><td>0 мин</td><td>Глубокий «деревенский» вкус — самое сильное улучшение</td></tr>
+        <tr><td>Обжарить томатную пасту</td><td>1 мин</td><td>Паста карамелизуется, меньше кислинки</td></tr>
+        <tr><td>Душистый перец</td><td>0 мин</td><td>Классический аромат борща</td></tr>
+        <tr><td>Красная фасоль</td><td>1 мин</td><td>Сытнее, больше белка</td></tr>
+        <tr><td>Паприка и кориандр в конце</td><td>0 мин</td><td>Тёплый дымный оттенок</td></tr>
+        <tr><td>Капуста ровно 5 минут</td><td>0 мин</td><td>Не разваривается при разогреве</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="note key"><b>К борщу:</b> ржаной хлеб, натёртый долькой чеснока прямо перед едой, сметана или чесночный соус, зелень. Сытнее — с варёным яйцом или кусочком сыра.</div>
+</section>
+
+<!-- РИС -->
+<section id="rice">
+  <h2>Рис с мексиканской смесью</h2>
+  <p class="sub">5–6 порций, одна кастрюля, ~30 минут почти без участия.</p>
+  <div class="card">
+    <ol>
+      <li>В толстостенной кастрюле разогреть 2 ст. л. масла. Обжарить 400 г мексиканской смеси прямо из морозилки, 5 минут.</li>
+      <li>Добавить 2 зубчика чеснока, 1 ч. л. копчёной паприки, ½ ч. л. зиры, ½ ч. л. куркумы, 1 ст. л. томатной пасты. Обжаривать 1 минуту.</li>
+      <li>Всыпать 300 г риса и перемешать с маслом. Залить 600 мл кипятка, посолить.</li>
+      <li>Закрыть крышкой, минимальный огонь, 18 минут. Не открывать.</li>
+      <li>Выключить огонь, оставить на 10 минут. В конце — 1 ст. л. соевого соуса и сок ½ лимона.</li>
+    </ol>
+  </div>
+  <div class="note warn"><b>Хранение:</b> в холодильнике рис живёт 3 дня, поэтому половину сразу в морозилку — заморозку он переносит хорошо.</div>
+</section>
+
+<!-- ГРЕЧКА -->
+<section id="buckwheat">
+  <h2>Гречка и две заготовки</h2>
+  <p class="sub">Заготовки на 5 минут делают вкуснее всю неделю.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Гречка (на 5 дней)</h3>
+      <ol>
+        <li>400 г гречки обжарить на сухой сковороде 2–3 минуты, пока не запахнет орехом.</li>
+        <li>Залить 800 мл воды, посолить. После закипания 15 минут под крышкой.</li>
+        <li>Выключить и оставить ещё 10 минут. Добавить кусочек сливочного масла.</li>
+      </ol>
+      <p><small>В холодильнике — 5 дней.</small></p>
+    </div>
+    <div class="card">
+      <h3>Банка жареного лука</h3>
+      <p>Когда делаете зажарку для борща, жарьте 4 луковицы вместо 2 и половину отложите в банку. Ложка такого лука делает из гречки или риса с рыбой нормальное блюдо.</p>
+      <p><small>Хранится 5–6 дней.</small></p>
+      <h3>Чесночный соус</h3>
+      <p>200 г сметаны, 2 зубчика чеснока, горсть рубленого укропа, соль. К борщу, рыбе, рису и гречке.</p>
+      <p><small>Хранится 4–5 дней.</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- ЗАВТРАКИ -->
+<section id="breakfast">
+  <h2>Завтраки</h2>
+  <p class="sub">Собираются за 10 минут, утром только достать.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Ленивая овсянка — 5 банок</h3>
+      <p>В каждую банку:</p>
+      <ul>
+        <li>50 г овсяных хлопьев (не быстрого приготовления)</li>
+        <li>150 мл молока + 2–3 ст. л. кефира или йогурта</li>
+        <li>1 ч. л. мёда</li>
+        <li>горсть обжаренных грецких орехов</li>
+        <li>2–3 кураги или финика, нарезанных</li>
+        <li>щепотка соли и щепотка корицы</li>
+      </ul>
+      <p>Перемешать, закрыть, в холодильник. Хранится 4–5 дней. <b>Банан или яблоко — свежими утром.</b></p>
+    </div>
+    <div class="card">
+      <h3>Варёные яйца — 10–12 шт.</h3>
+      <p>9 минут, затем в холодную воду. В скорлупе хранятся неделю.</p>
+      <h3>Творог</h3>
+      <p>С мёдом и курагой — запасной завтрак или ночной перекус.</p>
+    </div>
+  </div>
+</section>
+
+<!-- УЖИНЫ -->
+<section id="dinner">
+  <h2>Ужины с рыбными консервами</h2>
+  <p class="sub">Разогреть гарнир, открыть банку, добавить топпинг — 3–5 минут.</p>
+  <div class="card tbl">
+    <table>
+      <thead><tr><th>День</th><th>Ужин</th></tr></thead>
+      <tbody>
+        <tr><td class="day">1</td><td>Гречка + <b>скумбрия</b> + жареный лук + огурец</td></tr>
+        <tr><td class="day">2</td><td>Рис с мексиканской смесью + <b>тунец</b> + ложка чесночного соуса</td></tr>
+        <tr><td class="day">3</td><td>Рис + <b>горбуша</b> + огурец + соевый соус + кунжут — почти поке</td></tr>
+        <tr><td class="day">4</td><td>Гречка + <b>сардины в масле</b> + яйцо + помидор</td></tr>
+        <tr><td class="day">5</td><td>Рис из морозилки + <b>сайра</b> или <b>скумбрия</b> + жареный лук + зелень</td></tr>
+        <tr><td class="day">6–7</td><td>Повторить любимый вариант</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note tip">Скумбрия, сардины, сайра и горбуша богаты омега-3 — полезно при длительной умственной нагрузке. Тунец — много белка и почти без жира, удобен ночью.</div>
+  <div class="note warn">Открытую банку переложите в стеклянный контейнер: в холодильнике 1–2 дня.</div>
+</section>
+
+<!-- МАРАФОН -->
+<section id="marathon">
+  <h2>Как есть во время марафона</h2>
+  <p class="sub">Пятница 23:00 → сутки и больше. Маленькие порции каждые 3–4 часа: большая сытная еда клонит в сон сильнее всего.</p>
+  <div class="card tbl">
+    <table>
+      <tbody>
+        <tr><td class="time">23:00</td><td>Подъём: банка овсянки, банан, 1 яйцо, кофе</td></tr>
+        <tr><td class="time">02:30</td><td>Лёгкий перекус: тунец с огурцом и кусочком ржаного хлеба, или яйцо с сыром, яблоко, горсть орехов. Тяжёлую еду ночью не есть</td></tr>
+        <tr><td class="time">06:30</td><td>Творог с мёдом или йогурт, 2 квадратика шоколада, чай</td></tr>
+        <tr><td class="time">11:00</td><td>Борщ (половина или целая порция), ржаной хлеб с чесноком</td></tr>
+        <tr><td class="time">15:00</td><td>Яйцо и огурец или горсть орехов с курагой</td></tr>
+        <tr><td class="time">18:00</td><td>Половина обычной порции гарнира + рыба по таблице ужинов</td></tr>
+        <tr><td class="time">22:00+</td><td>Каждые 3–4 часа лёгкий перекус, как в 02:30</td></tr>
+        <tr><td class="time">−2–3 ч</td><td>За 2–3 часа до долгого сна — нормальный ужин, можно тёплый борщ</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Что держит фокус</h3>
+    <ul>
+      <li><b>Белок в каждом приёме пищи:</b> яйца, творог, рыба, сыр. С ним концентрация стабильнее, чем на одних углеводах.</li>
+      <li><b>Халва, сгущёнка, финики — по 20–30 г.</b> Большая порция сладкого даёт подъём, а через 40–60 минут спад.</li>
+      <li><b>Вода — стакан каждый час.</b> Внимание падает раньше, чем хочется пить.</li>
+      <li><b>Кофе прямо перед 20-минутным сном:</b> кофеин начнёт действовать к пробуждению. Последняя чашка — за 6 часов до долгого сна.</li>
+      <li><b>Огурцы, помидоры, апельсины, яблоки</b> — свежее и хрустящее хорошо перебивает сонливость.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- НЕДЕЛЯ -->
+<section id="week">
+  <h2>Хранение на неделю</h2>
+  <p class="sub">Что откуда брать.</p>
+  <div class="card tbl">
+    <table>
+      <thead><tr><th>Что</th><th>Холодильник</th><th>Морозилка</th></tr></thead>
+      <tbody>
+        <tr><td>Борщ</td><td>4 порции, дни 1–4</td><td>4 порции, дни 4–7</td></tr>
+        <tr><td>Рис с мекс. смесью</td><td>половина, до 3 дней</td><td>половина, дни 4–6</td></tr>
+        <tr><td>Гречка</td><td>вся, 5 дней</td><td>—</td></tr>
+        <tr><td>Овсянка в банках</td><td>5 банок, 4–5 дней</td><td>—</td></tr>
+        <tr><td>Варёные яйца</td><td>в скорлупе, неделя</td><td>—</td></tr>
+        <tr><td>Жареный лук</td><td>5–6 дней</td><td>—</td></tr>
+        <tr><td>Чесночный соус</td><td>4–5 дней</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note key">Порцию из морозилки переложите в холодильник <b>накануне вечером</b>. Когда овсянка закончится — творог с мёдом или яичница из двух яиц с сыром, 5 минут.</div>
+</section>
+
+<footer>Удачи с работой 🍲</footer>
+</div>
+
+<button type="button" class="theme-btn" id="themeBtn" aria-label="Сменить тему">◐</button>
+
+<script>
+(function(){
+  var KEY='mealprep-shop-v1', THEME='mealprep-theme';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  var state=load();
+  var boxes=document.querySelectorAll('#shopList input[type=checkbox]');
+  var prog=document.getElementById('shopProgress');
+  function update(){
+    var n=0;boxes.forEach(function(b){if(b.checked)n++});
+    prog.textContent='Куплено '+n+' из '+boxes.length;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!state[b.dataset.k];
+    b.addEventListener('change',function(){state[b.dataset.k]=b.checked;save(state);update()});
+  });
+  document.getElementById('shopReset').addEventListener('click',function(){
+    state={};save(state);boxes.forEach(function(b){b.checked=false});update();
+  });
+  update();
+
+  var root=document.documentElement;
+  try{var t=localStorage.getItem(THEME);if(t)root.setAttribute('data-theme',t)}catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem(THEME,next)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
